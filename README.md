@@ -3,7 +3,7 @@
 **Live demo: https://aba-bouncer.vercel.app**
 
 ## Why this matters
-Advancing cash on a therapy session is risky if the insurer may never pay for it.
+A cash advance on a denied claim leaves whoever paid it holding the bag.
 Bouncer checks every 15-minute unit against the authorization before booking, blocks over-drawn sessions,
 and holds the advance when a note is unsigned or supervision is too low.
 
@@ -29,8 +29,7 @@ Scenarios 3 to 6 reset the sandbox first if fewer than 8 units remain.
 - Date, credential, place-of-service and unit-cap violations are rejected.
 - Low supervision and unsigned notes hold the advance but allow booking.
 - A held session still reserves its units.
-- Two concurrent bookings cannot overdraw: one commits, the other retries and is rejected.
-- Replaying the winning request adds no duplicate audit row or charge.
+- Two concurrent bookings for the last 8 units: one is `ALLOW` (`v12` to `v13`), the other retries (`txAttempts >= 2`) and fails with `SIX_MONTH_CAP_EXCEEDED`. Replaying the winner adds no duplicate audit row or charge.
 
 Not covered by tests: live Firestore mode, the UI and the invalid-units guard.
 
